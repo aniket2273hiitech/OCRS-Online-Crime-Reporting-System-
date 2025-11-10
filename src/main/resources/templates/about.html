@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About - OCRS</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <style>
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--muted);
+            font-family: Inter, Segoe UI, sans-serif;
+        }
+        header, footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 16px;
+        }
+        main {
+            max-width: 900px;
+            margin: 50px auto;
+            background: var(--card);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+        }
+        h2 {
+            color: var(--primary);
+        }
+        p {
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>About OCRS</h1>
+</header>
+
+<main>
+    <h2>Our Mission</h2>
+    <p>The Online Crime Reporting System aims to bridge the gap between citizens and law enforcement.
+        It allows users to securely report incidents, monitor their case status, and ensure faster action from authorities.</p>
+
+    <h2>Why OCRS?</h2>
+    <p>OCRS promotes transparency, accountability, and efficiency in the public complaint process.
+        Designed with user privacy and accessibility in mind, it ensures justice is just a click away.</p>
+
+    <h2>Our Values</h2>
+    <ul>
+        <li> Security & Privacy</li>
+        <li> Transparency in reporting</li>
+        <li> Trust between citizens and authorities</li>
+    </ul>
+</main>
+
+<footer>
+    &copy; 2025 Online Crime Reporting System
+</footer>
+</body>
+</html>

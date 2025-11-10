@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crime Reporting System</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <style>
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--muted);
+            font-family: "Georgia", "Times New Roman", serif;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        header .logo {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 22px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, #f7f3ea, #e8d8b9);
+            color: var(--muted);
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #3a2d1f;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            color: #5a4a3b;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+.btn {
+  background: var(--primary);
+  color: #fff !important;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(217, 94, 94, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(217, 94, 94, 0.35);
+}
+
+
+        footer {
+            background: var(--primary);
+            color: #f4efe6;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            margin-top: 60px;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="logo">OCRS</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/about}">About</a>
+        <a th:href="@{/contact}">Contact</a>
+        <a th:href="@{/register}">Register</a>
+        <a th:href="@{/login}">Login</a>
+
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Online Crime Reporting System</h1>
+    <p>Empowering citizens to report incidents quickly, securely, and transparently.</p>
+    <br>
+    <a th:href="@{/register}">
+        <button class="btn">Get Started</button>
+    </a>
+</section>
+
+<footer>
+    &copy; 2025 Crime Reporting System | Designed with integrity and trust.
+</footer>
+</body>
+</html>

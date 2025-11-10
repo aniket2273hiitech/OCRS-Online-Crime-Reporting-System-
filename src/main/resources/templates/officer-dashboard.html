@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard | OCRS</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', Segoe UI, Roboto, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            padding: 18px;
+        }
+
+            .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== Header ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .logout-btn:hover {
+            background: red;
+        }
+
+        /* ===== Card ===== */
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(2,6,23,0.05);
+        }
+
+        /* ===== Table ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #f1e4d1;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+
+
+.btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(241, 107, 107, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #1D4ED8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(241, 107, 107, 0.35);
+}
+
+        .btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+/* “View” button specifically */
+.btn-view {
+  background-color: #F16B6B;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 500;
+  transition: 0.3s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.btn-view:hover {
+  background-color: #E55353;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .pending {
+            background: #fff5f5;
+            color: #7C0A02;
+        }
+
+        .resolved {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <div>
+            <h2>Welcome Officer</h2>
+            <div style="color:var(--muted);font-size:13px">Manage and monitor registered complaints</div>
+        </div>
+        <a th:href="@{/}" class="btn logout-btn">Logout</a>
+    </header>
+
+    <div class="card">
+        <h3 style="margin-top:0;margin-bottom:12px;color:var(--primary)">Complaints Overview</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Complainant</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="complaint : ${complaints}">
+                <td th:text="${complaint.id}">1</td>
+                <td th:text="${complaint.user.name}">John Doe</td>
+                <td th:text="${complaint.category}">Cybercrime</td>
+                <td th:text="${#temporals.format(complaint.date, 'dd-MM-yyyy')}">10-05-2025</td>
+                <td>
+                    <span th:classappend="${complaint.status}=='PENDING'? 'badge pending' : 'badge resolved'"
+                          th:text="${complaint.status}">PENDING</span>
+                </td>
+                <td>
+                    <div class="actions" style="margin-top:8px">
+                        <a th:href="@{'/officer/view/' + ${complaint.id}}" class="btn" style="background:#fff;border:1px solid #e6e9ef;color:black;">View</a>
+                    </div>
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

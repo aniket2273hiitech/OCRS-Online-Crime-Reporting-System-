@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>File Complaint</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+
+    <style>
+        *{box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+        body{margin:0;background:var(--bg);padding:28px}
+        .container{max-width:920px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 8px 28px rgba(2,6,23,0.06)}
+        header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+        h1{margin:0;color:#0f172a;font-size:20px}
+        form label{display:block;margin-top:10px;color:#374151;font-size:13px}
+        input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px}
+        textarea{min-height:120px;resize:vertical}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .actions{display:flex;gap:10px;margin-top:14px}
+        .btn{padding:10px 14px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+        .btn-primary{background:var(--primary);color:#fff}
+        .btn-muted{background:#f3f4f6;color:#111}
+        .hint{font-size:13px;color:var(--muted);margin-top:8px}
+        @media(max-width:720px){.grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>File a Complaint</h1>
+        <div style="color:var(--muted)">Logged in as <strong th:text="${user.name}">User</strong></div>
+    </header>
+
+    <form th:action="@{/user/file-complaint}" th:object="${complaint}" method="post" enctype="multipart/form-data">
+        <div class="grid">
+            <div>
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="">-- Select --</option>
+                    <option>Theft</option>
+                    <option>Assault</option>
+                    <option>Harassment</option>
+                    <option>Missing Person</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="date">Incident Date</label>
+                <input id="date" name="incidentDate" type="date" required />
+            </div>
+        </div>
+
+        <label for="location">Location (address / landmark)</label>
+        <input id="location" name="location" placeholder="Ex: Main Road, Sector 5" required />
+
+        <label for="desc">Description</label>
+        <textarea id="desc" name="description" placeholder="Describe the incident in detail..." required></textarea>
+
+        <label for="evidence">Attach evidence (photo / video) — optional</label>
+        <input id="evidence" name="evidenceFile" type="file" accept="image/*,video/*" />
+
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Submit Complaint</button>
+            <a th:href="@{/user/dashboard}" class="btn btn-muted" style="text-decoration:none;padding:10px 14px;border-radius:8px;display:inline-block">Cancel</a>
+        </div>
+
+        <div class="hint">After submission you will get a complaint ID. Keep it for tracking.</div>
+    </form>
+</div>
+</body>
+</html>

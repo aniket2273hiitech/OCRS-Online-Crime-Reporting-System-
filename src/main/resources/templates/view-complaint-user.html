@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaint | User Panel</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+        }
+
+        .container {
+            width: 70%;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        a.back {
+            text-decoration: none;
+            color: #1e90ff;
+            margin-top: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Complaint Details</h2>
+
+    <p><label>ID:</label> <span th:text="${complaint.id}"></span></p>
+    <p><label>Category:</label> <span th:text="${complaint.category}"></span></p>
+    <p><label>Description:</label> <span th:text="${complaint.description}"></span></p>
+    <p><label>Date:</label> <span th:text="${#temporals.format(complaint.date, 'dd-MM-yyyy')}"></span></p>
+    <p><label>Status:</label> <span th:text="${complaint.status}"></span></p>
+
+    <a th:href="@{/user/dashboard}" class="back">← Back to Dashboard</a>
+</div>
+</body>
+</html>

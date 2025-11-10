@@ -1,0 +1,10 @@
+:root {
+  --primary: #1F2937;       /* Charcoal gray - for header/background */
+  --primary-hover: #111827; /* Darker hover tone for header/button */
+  --bg: #F9FAFB;            /* Soft off-white background */
+  --card: #FFFFFF;          /* Clean white for tables/cards */
+  --accent: #2563EB;        /* Vibrant blue for highlights/buttons */
+  --text: #1E293B;          /* Deep gray-blue text for contrast */
+  --muted: #6B7280;         /* Muted gray text for subtext/labels */
+  --hover: #1D4ED8;         /* Slightly darker blue hover */
+}

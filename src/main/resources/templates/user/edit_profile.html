@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Crime Reporting System</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 30px 40px;
+        }
+        h2 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-top: 6px;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            border: none;
+            background: #1F2937;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1D4ED8;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #555;
+        }
+        .back-link:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Edit Profile</h2>
+    <form th:action="@{/user/update-profile}" th:object="${user}" method="post">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" th:field="*{name}" placeholder="Enter your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" th:field="*{email}" readonly>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" th:field="*{phone}" placeholder="Enter your phone number" required>
+
+        <label for="address">Address</label>
+        <input type="text" id="address" th:field="*{address}" placeholder="Enter your address">
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+    <a th:href="@{/user/dashboard}" class="back-link">← Back to Dashboard</a>
+</div>
+</body>
+</html>

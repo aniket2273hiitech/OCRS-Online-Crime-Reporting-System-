@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaint | Officer Panel</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+        }
+
+        .container {
+            width: 70%;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select, button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+
+        select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2c5393;
+        }
+
+        a.back {
+            text-decoration: none;
+            color: #1e90ff;
+            margin-top: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Complaint Details</h2>
+
+    <p><label>ID:</label> <span th:text="${complaint.id}"></span></p>
+    <p><label>Complainant:</label> <span th:text="${complaint.user.name}"></span></p>
+    <p><label>Category:</label> <span th:text="${complaint.category}"></span></p>
+    <p><label>Description:</label> <span th:text="${complaint.description}"></span></p>
+    <p><label>Date:</label> <span th:text="${#temporals.format(complaint.date, 'dd-MM-yyyy')}"></span></p>
+    <p><label>Status:</label> <span th:text="${complaint.status}"></span></p>
+
+    <form th:action="@{'/officer/update-status/' + ${complaint.id}}" method="post">
+        <label>Update Status:</label>
+        <select name="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+        </select>
+        <br>
+        <button type="submit">Update</button>
+    </form>
+
+    <a href="/officer/dashboard" class="back">← Back to Dashboard</a>
+</div>
+</body>
+</html>
